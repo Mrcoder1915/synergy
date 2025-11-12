@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+*{
+  font-family: "Roboto Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+
+}
+
+@layer components{
+  .bg-dark {
+    @apply bg-[#37353E];
+  }
+  .bg-secondary {
+    @apply bg-[#67C090];
+  }
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+}
+
+@layer utilities{
+  .Layout{
+    width: 100%;
+    height: 100vh;
+    display: grid;
+    grid-template:  80px 1fr / 350px  1fr  ;
+    grid-template-areas: 
+      "sidebar header"
+      "sidebar message"
+      "sidebar message"
+    ;
+  }
+  .header{
+    grid-area: header;
+  }
+  .sidebar{
+    grid-area: sidebar;
+  }
+  .message{
+    grid-area: message;
+  }
+
+   @media (max-width: 768px) {
+    .Layout {
+      display: block;
+    }
+    /* /* .sidebar{
+      width: 100%;
+    } */
+     .header{
+      display: none;
+     }
+    /* .message{
+      display: none;
+    } */
+  }
+
+
+/* Target the scrollbar */
+::-webkit-scrollbar {
+  width: 8px;              /* vertical scrollbar width */
+  height: 8px;             /* horizontal scrollbar height */
+}
+
+/* Track (background) */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+/* Handle (scroll thumb) */
+::-webkit-scrollbar-thumb {
+  background: #67C090;
+  border-radius: 3px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+}

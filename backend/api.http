@@ -1,0 +1,8 @@
+POST http://localhost:3000/insertMessage
+Content-Type: application/json
+
+{
+    "user_id": 1,
+     "message": "hi",
+     "conversationID": 10
+}
